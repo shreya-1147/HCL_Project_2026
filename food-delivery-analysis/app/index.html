@@ -402,6 +402,8 @@
       month: "All",
       selectedCause: null,
       data: null,
+      staticRaw: null,
+      useStatic: false,
       filtersInitialized: false,
     };
 
@@ -424,14 +426,178 @@
       });
     });
 
-    async function loadDashboard() {
-      const params = new URLSearchParams({
-        city: state.city,
-        cuisine: state.cuisine,
-        month: state.month,
+    function r2(n) { return Math.round(n * 100) / 100; }
+
+    function buildStaticPayload(raw, city, cuisine, month) {
+      const restMap = {};
+      raw.restaurants.forEach(r => { restMap[r.restaurant_id] = r; });
+
+      const restDf = raw.restaurants.filter(r =>
+        (city === "All" || r.city === city) &&
+        (cuisine === "All" || r.cuisine === cuisine)
+      );
+      const allowedRids = new Set(restDf.map(r => r.restaurant_id));
+      const df = raw.orders.filter(o =>
+        allowedRids.has(o.rid) &&
+        (month === "All" || o.m === month)
+      );
+      const valid = df.filter(o => o.out === "N");
+      const rated = df.filter(o => o.r !== null);
+      const delayedValid = valid.filter(o => o.del === "Y");
+
+      const totalOrders = df.length;
+      const validOrders = valid.length;
+      const unratedOrders = totalOrders - rated.length;
+      const avgDelivery = validOrders ? r2(valid.reduce((s, o) => s + o.d, 0) / validOrders) : null;
+      const avgRating = rated.length ? r2(rated.reduce((s, o) => s + o.r, 0) / rated.length) : null;
+      const delayedPct = validOrders ? r2((delayedValid.length / validOrders) * 100) : 0;
+
+      const monthGroups = {};
+      df.forEach(o => {
+        if (!monthGroups[o.m]) monthGroups[o.m] = [];
+        monthGroups[o.m].push(o);
       });
-      const res = await fetch("/api/dashboard?" + params.toString());
-      const data = await res.json();
+      const monthly = Object.keys(monthGroups).sort().map(m => {
+        const g = monthGroups[m];
+        const gv = g.filter(o => o.out === "N");
+        const gr = g.filter(o => o.r !== null);
+        const gd = gv.filter(o => o.del === "Y");
+        return {
+          month: m,
+          orders: g.length,
+          valid_orders: gv.length,
+          avg_delivery_min: gv.length ? r2(gv.reduce((s, o) => s + o.d, 0) / gv.length) : null,
+          avg_rating: gr.length ? r2(gr.reduce((s, o) => s + o.r, 0) / gr.length) : null,
+          delayed_pct: gv.length ? r2((gd.length / gv.length) * 100) : 0,
+        };
+      });
+
+      const byRest = {};
+      df.forEach(o => {
+        if (!byRest[o.rid]) byRest[o.rid] = [];
+        byRest[o.rid].push(o);
+      });
+      const summaryRows = restDf.map(r => {
+        const g = byRest[r.restaurant_id] || [];
+        const gv = g.filter(o => o.out === "N");
+        const gr = g.filter(o => o.r !== null);
+        const gd = gv.filter(o => o.del === "Y");
+        return {
+          restaurant_id: r.restaurant_id,
+          restaurant_name: r.restaurant_name,
+          cuisine: r.cuisine,
+          city: r.city,
+          total_orders: g.length,
+          valid_orders: gv.length,
+          avg_delivery_min: gv.length ? r2(gv.reduce((s, o) => s + o.d, 0) / gv.length) : null,
+          rated_orders: gr.length,
+          avg_rating: gr.length ? r2(gr.reduce((s, o) => s + o.r, 0) / gr.length) : null,
+          delayed_pct: gv.length ? r2((gd.length / gv.length) * 100) : 0,
+          rank_top: null,
+        };
+      });
+
+      const elig = summaryRows.filter(x => x.valid_orders >= raw.rules.min_valid_orders && x.avg_rating !== null);
+      elig.forEach(item => {
+        const better = elig.filter(other =>
+          other.avg_rating > item.avg_rating ||
+          (other.avg_rating === item.avg_rating && other.avg_delivery_min < item.avg_delivery_min)
+        ).length;
+        item.rank_top = 1 + better;
+      });
+      const top10 = elig.filter(x => x.rank_top <= raw.rules.top_n)
+        .sort((a, b) => a.rank_top - b.rank_top || a.restaurant_id.localeCompare(b.restaurant_id));
+
+      const causeGroups = {};
+      delayedValid.forEach(o => {
+        if (!causeGroups[o.c]) causeGroups[o.c] = [];
+        causeGroups[o.c].push(o);
+      });
+      const delayCauses = Object.keys(causeGroups).map(c => {
+        const g = causeGroups[c];
+        return {
+          delay_cause: c,
+          delayed_orders: g.length,
+          avg_delay_min: r2(g.reduce((s, o) => s + o.dm, 0) / g.length),
+          share_pct: r2((g.length / delayedValid.length) * 100),
+        };
+      }).sort((a, b) => b.delayed_orders - a.delayed_orders);
+
+      const drilldown = {};
+      Object.keys(causeGroups).forEach(c => {
+        const rMap = {};
+        causeGroups[c].forEach(o => {
+          if (!rMap[o.rid]) rMap[o.rid] = [];
+          rMap[o.rid].push(o);
+        });
+        drilldown[c] = Object.keys(rMap).map(rid => {
+          const gr = rMap[rid];
+          const meta = restMap[rid];
+          return {
+            restaurant_id: rid,
+            restaurant_name: meta.restaurant_name,
+            cuisine: meta.cuisine,
+            city: meta.city,
+            delayed_orders: gr.length,
+            avg_delay_min: r2(gr.reduce((s, o) => s + o.dm, 0) / gr.length),
+            max_delay_min: Math.max(...gr.map(o => o.dm)),
+          };
+        }).sort((a, b) => b.delayed_orders - a.delayed_orders || b.avg_delay_min - a.avg_delay_min);
+      });
+
+      const allMonths = [...new Set(raw.orders.map(o => o.m))].sort();
+      const allCities = [...new Set(raw.restaurants.map(r => r.city))].sort();
+      const allCuisines = [...new Set(raw.restaurants.map(r => r.cuisine))].sort();
+
+      return {
+        filters: { cities: allCities, cuisines: allCuisines, months: allMonths, selected: { city, cuisine, month } },
+        kpis: {
+          total_orders: totalOrders,
+          valid_orders: validOrders,
+          avg_delivery_min: avgDelivery,
+          avg_rating: avgRating,
+          delayed_pct: delayedPct,
+          unrated_orders: unratedOrders,
+          delayed_valid_orders: delayedValid.length,
+          eligible_restaurants: elig.length,
+        },
+        monthly,
+        top10,
+        restaurants: summaryRows,
+        delay_causes: delayCauses,
+        delay_drilldown: drilldown,
+        data_quality: raw.data_quality,
+        handcheck: raw.handcheck,
+        rules: raw.rules,
+      };
+    }
+
+    async function loadDashboard() {
+      let data = null;
+      if (!state.useStatic) {
+        try {
+          const params = new URLSearchParams({
+            city: state.city,
+            cuisine: state.cuisine,
+            month: state.month,
+          });
+          const res = await fetch("/api/dashboard?" + params.toString());
+          if (res.ok) {
+            data = await res.json();
+          } else {
+            state.useStatic = true;
+          }
+        } catch (err) {
+          state.useStatic = true;
+        }
+      }
+      if (state.useStatic || !data) {
+        if (!state.staticRaw) {
+          const res = await fetch("./data.json");
+          state.staticRaw = await res.json();
+        }
+        data = buildStaticPayload(state.staticRaw, state.city, state.cuisine, state.month);
+      }
       state.data = data;
 
       if (!state.filtersInitialized) {
