@@ -1,0 +1,41 @@
+restaurant_id,restaurant_name,cuisine,city,total_orders,valid_orders,avg_delivery_min,rated_orders,avg_rating,delayed_pct,rank_top
+R001,Tandoor Corner 1,North Indian,Delhi,58,58,34.86,50,3.2,25.86,30.0
+R002,Green Junction 2,South Indian,Noida,108,107,30.21,96,4.18,20.56,7.0
+R003,Royal House 3,Chinese,Gurugram,87,87,35.9,81,3.0,26.44,33.0
+R004,Urban Express 4,Pizza,Lucknow,76,75,40.61,70,2.41,37.33,39.0
+R005,Little Darbar 5,Biryani,Pune,99,99,35.91,89,2.97,28.28,34.0
+R006,Golden Bites 6,Burgers,Delhi,53,53,33.28,47,3.83,22.64,11.0
+R007,Desi Table 7,Desserts,Noida,68,67,35.54,58,3.74,26.87,13.0
+R008,Fresh Kitchen 8,Healthy,Gurugram,45,45,34.42,40,3.58,24.44,19.0
+R009,Hot Corner 9,North Indian,Lucknow,53,53,34.32,41,3.22,20.75,29.0
+R010,Spice Junction 10,South Indian,Pune,104,104,31.13,89,4.26,18.27,4.0
+R011,Tandoor House 11,Chinese,Delhi,52,52,28.42,45,4.49,13.46,2.0
+R012,Green Express 12,Pizza,Noida,102,102,35.54,91,3.3,25.49,25.0
+R013,Royal Darbar 13,Biryani,Gurugram,68,68,34.4,60,3.42,17.65,21.0
+R014,Urban Bites 14,Burgers,Lucknow,66,66,34.56,54,3.59,27.27,18.0
+R015,Little Table 15,Desserts,Pune,68,67,36.55,61,3.69,28.36,14.0
+R016,Golden Kitchen 16,Healthy,Delhi,46,46,29.91,42,3.64,13.04,16.0
+R017,Desi Corner 17,North Indian,Noida,37,37,39.49,32,3.41,29.73,22.0
+R018,Fresh Junction 18,South Indian,Gurugram,98,98,35.72,89,3.3,27.55,26.0
+R019,Hot House 19,Chinese,Lucknow,53,53,32.68,49,3.61,22.64,17.0
+R020,Spice Express 20,Pizza,Pune,40,40,28.4,35,4.51,15.0,1.0
+R021,Tandoor Darbar 21,Biryani,Delhi,51,51,36.45,45,2.47,27.45,36.0
+R022,Green Bites 22,Burgers,Noida,96,95,37.03,88,2.44,34.74,37.0
+R023,Royal Table 23,Desserts,Gurugram,117,117,32.94,106,3.92,23.93,10.0
+R024,Urban Kitchen 24,Healthy,Lucknow,84,84,35.2,73,3.27,28.57,27.0
+R025,Little Corner 25,North Indian,Pune,36,36,30.58,35,4.26,8.33,3.0
+R026,Golden Junction 26,South Indian,Delhi,79,79,35.34,64,3.44,30.38,20.0
+R027,Desi House 27,Chinese,Noida,78,78,36.59,66,3.24,29.49,28.0
+R028,Fresh Express 28,Pizza,Gurugram,97,97,31.82,83,4.24,21.65,5.0
+R029,Hot Darbar 29,Biryani,Lucknow,48,48,34.29,44,3.18,22.92,31.0
+R030,Spice Bites 30,Burgers,Pune,90,90,32.63,78,3.67,20.0,15.0
+R031,Tandoor Table 31,Desserts,Delhi,114,113,34.23,103,3.4,28.32,23.0
+R032,Green Kitchen 32,Healthy,Noida,60,60,39.23,53,2.42,38.33,38.0
+R033,Royal Corner 33,North Indian,Gurugram,123,123,37.08,110,2.65,28.46,35.0
+R034,Urban Junction 34,South Indian,Lucknow,87,87,29.49,79,4.16,17.24,8.0
+R035,Little House 35,Chinese,Pune,114,110,35.8,100,3.38,30.0,24.0
+R036,Golden Express 36,Pizza,Delhi,57,57,37.05,42,3.76,40.35,12.0
+R037,Desi Darbar 37,Biryani,Noida,77,77,35.18,64,3.06,25.97,32.0
+R038,Fresh Bites 38,Burgers,Gurugram,104,104,31.85,96,4.19,21.15,6.0
+R039,Hot Table 39,Desserts,Lucknow,102,102,33.1,87,4.06,25.49,9.0
+R040,Spice Kitchen 40,Healthy,Pune,5,5,32.4,5,5.0,20.0,

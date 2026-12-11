@@ -1,0 +1,41 @@
+restaurant_id,restaurant_name,cuisine,city
+R001,Tandoor Corner 1,North Indian,Delhi
+R002,Green Junction 2,South Indian,Noida
+R003,Royal House 3,Chinese,Gurugram
+R004,Urban Express 4,Pizza,Lucknow
+R005,Little Darbar 5,Biryani,Pune
+R006,Golden Bites 6,Burgers,Delhi
+R007,Desi Table 7,Desserts,Noida
+R008,Fresh Kitchen 8,Healthy,Gurugram
+R009,Hot Corner 9,North Indian,Lucknow
+R010,Spice Junction 10,South Indian,Pune
+R011,Tandoor House 11,Chinese,Delhi
+R012,Green Express 12,Pizza,Noida
+R013,Royal Darbar 13,Biryani,Gurugram
+R014,Urban Bites 14,Burgers,Lucknow
+R015,Little Table 15,Desserts,Pune
+R016,Golden Kitchen 16,Healthy,Delhi
+R017,Desi Corner 17,North Indian,Noida
+R018,Fresh Junction 18,South Indian,Gurugram
+R019,Hot House 19,Chinese,Lucknow
+R020,Spice Express 20,Pizza,Pune
+R021,Tandoor Darbar 21,Biryani,Delhi
+R022,Green Bites 22,Burgers,Noida
+R023,Royal Table 23,Desserts,Gurugram
+R024,Urban Kitchen 24,Healthy,Lucknow
+R025,Little Corner 25,North Indian,Pune
+R026,Golden Junction 26,South Indian,Delhi
+R027,Desi House 27,Chinese,Noida
+R028,Fresh Express 28,Pizza,Gurugram
+R029,Hot Darbar 29,Biryani,Lucknow
+R030,Spice Bites 30,Burgers,Pune
+R031,Tandoor Table 31,Desserts,Delhi
+R032,Green Kitchen 32,Healthy,Noida
+R033,Royal Corner 33,North Indian,Gurugram
+R034,Urban Junction 34,South Indian,Lucknow
+R035,Little House 35,Chinese,Pune
+R036,Golden Express 36,Pizza,Delhi
+R037,Desi Darbar 37,Biryani,Noida
+R038,Fresh Bites 38,Burgers,Gurugram
+R039,Hot Table 39,Desserts,Lucknow
+R040,Spice Kitchen 40,Healthy,Pune

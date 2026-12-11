@@ -1,0 +1,6 @@
+restaurant_id,restaurant_name,valid_orders,python_avg_delivery,python_avg_rating,MANUAL_avg_delivery,MANUAL_avg_rating,MATCH_Y_N
+R001,Tandoor Corner 1,58,34.86,3.2,34.86,3.2,Y
+R002,Green Junction 2,107,30.21,4.18,30.21,4.18,Y
+R004,Urban Express 4,75,40.61,2.41,40.61,2.41,Y
+R009,Hot Corner 9,53,34.32,3.22,34.32,3.22,Y
+R033,Royal Corner 33,123,37.08,2.65,37.08,2.65,Y
